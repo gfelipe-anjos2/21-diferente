@@ -1,10 +1,12 @@
 package com.vintediferente.model;
-
+import java.util.ArrayList;
+import java.util.List;
 public class Jogador {
 
     private Long id;
     private Conta conta;
     private int vidas;
+    private List<PowerUp> powerUps = new ArrayList<>();
 
     protected Jogador() {
     }
@@ -52,5 +54,24 @@ public class Jogador {
         vidas -= vidasPerdidas;
 
         return vidasPerdidas;
+    }
+    
+    public void adicionarPowerUp(PowerUp powerUp) {
+    powerUps.add(powerUp);
+    }
+
+    public List<PowerUp> getPowerUps() {
+        return new ArrayList<>(powerUps);
+    }
+
+    public boolean removerPowerUp(Long id) {
+        for (int i = 0; i < powerUps.size(); i++) {
+            if (powerUps.get(i).getId().equals(id)) {
+                powerUps.remove(i);
+                return true;
+            }
+        }
+
+        return false;
     }
 }

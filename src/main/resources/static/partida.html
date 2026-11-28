@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21 Diferente - Partida</title>
+</head>
+<body>
+
+    <h1>21 Diferente</h1>
+
+    <section>
+        <h2>Conectar à partida</h2>
+
+        <label for="codigo">Código da partida:</label>
+        <input type="text" id="codigo" placeholder="Ex: A7B92C10">
+
+        <label for="contaId">ID da sua conta:</label>
+        <input type="number" id="contaId" placeholder="ID da conta">
+
+        <button id="conectar">Conectar</button>
+
+        <p id="conexao">Desconectado</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Jogadores</h2>
+
+        <p id="jogador1">Jogador 1: aguardando</p>
+        <p id="jogador2">Jogador 2: aguardando</p>
+
+        <p id="vidas1">Vidas do jogador 1: -</p>
+        <p id="vidas2">Vidas do jogador 2: -</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Rodada</h2>
+
+        <p id="numeroRodada">Rodada: -</p>
+        <p id="aposta">Vidas em disputa: -</p>
+        <p id="limite">Limite: -</p>
+
+        <p id="pontos1">Pontos do jogador 1: -</p>
+        <p id="pontos2">Pontos do jogador 2: -</p>
+
+        <p id="vez">Vez de: -</p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Jogar</h2>
+
+        <button id="comprar" disabled>Comprar carta</button>
+        <button id="passar" disabled>Passar a vez</button>
+
+        <p id="mensagem"></p>
+    </section>
+
+    <script type="module" src="/js/partida.js"></script>
+
+</body>
+</html>

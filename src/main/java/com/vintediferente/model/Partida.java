@@ -2,6 +2,7 @@ package com.vintediferente.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 import com.vintediferente.enums.StatusPartida;
 
@@ -12,6 +13,7 @@ public class Partida {
 
     private StatusPartida status;
 
+    private List<PowerUp> catalogoPowerUps = new ArrayList<>();
     private final List<Carta> baralhoCompleto;
     private List<Carta> cartasDisponiveis;
 
@@ -33,7 +35,7 @@ public class Partida {
         this.jogador2 = jogador2;
     }
 
-    public void iniciarPartida() {
+   public void iniciarPartida() {
         if (jogador2 == null) {
             throw new IllegalStateException(
                 "É necessário um segundo jogador."
@@ -46,6 +48,12 @@ public class Partida {
             );
         }
 
+        if (catalogoPowerUps.isEmpty()) {
+            throw new IllegalStateException(
+                "O catálogo de Power-Ups não foi carregado."
+            );
+        }
+
         status = StatusPartida.EM_ANDAMENTO;
 
         numeroRodada = 1;
@@ -55,9 +63,18 @@ public class Partida {
     }
 
     private void iniciarRodada() {
+        iniciarRodada(true);
+    }
+
+    private void iniciarRodada(boolean distribuirNovosPowerUps) {
         cartasDisponiveis = new ArrayList<>(baralhoCompleto);
 
         rodadaAtual = new Rodada(numeroRodada, vidasEmDisputa);
+
+        if (distribuirNovosPowerUps) {
+            distribuirPowerUps(jogador1);
+            distribuirPowerUps(jogador2);
+        }
     }
 
     public Carta comprarCarta() {
@@ -107,7 +124,7 @@ public class Partida {
 
         // Empate: repete a mesma rodada.
         if (resultado == 0) {
-            iniciarRodada();
+            iniciarRodada(false);
             return;
         }
 
@@ -192,43 +209,49 @@ public class Partida {
     }
 
     public void alterarVidasEmDisputa(int quantidade) {
-        rodadaAtual.alterarVidasDisputadas(quantidade);
+        int novaQuantidade = vidasEmDisputa + quantidade;
+
+        if (novaQuantidade < 1) {
+            novaQuantidade = 1;
+        }
+
+        rodadaAtual.alterarVidasDisputadas(novaQuantidade);
         vidasEmDisputa = rodadaAtual.getVidasDisputadas();
     }
 
 
-public Carta comprarCartaPara(Jogador jogador) {
-    if (cartasDisponiveis.isEmpty()) {
-        return null;
+    public Carta comprarCartaPara(Jogador jogador) {
+        if (cartasDisponiveis.isEmpty()) {
+            return null;
+        }
+
+        Carta carta = cartasDisponiveis.remove(0);
+
+        rodadaAtual.adicionarCartaParaJogador(
+            isJogador1(jogador),
+            carta
+        );
+
+        return carta;
     }
 
-    Carta carta = cartasDisponiveis.remove(0);
+    public Carta comprarCartaEspecificaPara(
+        Jogador jogador,
+        int valor
+    ) {
+        Carta carta = comprarCartaEspecifica(valor);
 
-    rodadaAtual.adicionarCartaParaJogador(
-        isJogador1(jogador),
-        carta
-    );
+        if (carta == null) {
+            return null;
+        }
 
-    return carta;
-}
+        rodadaAtual.adicionarCartaParaJogador(
+            isJogador1(jogador),
+            carta
+        );
 
-public Carta comprarCartaEspecificaPara(
-    Jogador jogador,
-    int valor
-) {
-    Carta carta = comprarCartaEspecifica(valor);
-
-    if (carta == null) {
-        return null;
+        return carta;
     }
-
-    rodadaAtual.adicionarCartaParaJogador(
-        isJogador1(jogador),
-        carta
-    );
-
-    return carta;
-}
 
     public Carta comprarCartaMaisProximaDoLimite(
         Jogador jogador
@@ -278,6 +301,33 @@ public Carta comprarCartaEspecificaPara(
         devolverCartaAoBaralho(carta);
 
         return carta;
+    }
+
+    public void setCatalogoPowerUps(List<PowerUp> catalogo) {
+    if (status != StatusPartida.AGUARDANDO_JOGADOR) {
+            throw new IllegalStateException(
+                "O catálogo deve ser definido antes da partida."
+            );
+        }
+
+        if (catalogo == null || catalogo.isEmpty()) {
+            throw new IllegalArgumentException(
+                "O catálogo de Power-Ups está vazio."
+            );
+        }
+
+        this.catalogoPowerUps = new ArrayList<>(catalogo);
+    }
+
+    private void distribuirPowerUps(Jogador jogador) {
+        for (int i = 0; i < 3; i++) {
+            int indice = ThreadLocalRandom.current()
+                .nextInt(catalogoPowerUps.size());
+
+            PowerUp sorteado = catalogoPowerUps.get(indice);
+
+            jogador.adicionarPowerUp(sorteado);
+        }
     }
 
     public Jogador getJogador1() {
