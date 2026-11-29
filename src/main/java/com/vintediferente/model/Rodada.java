@@ -45,6 +45,11 @@ public class Rodada {
         vezJogador1 = !vezJogador1;
     }
 
+    public void registrarUsoPowerUp() {
+        jogador1Passou = false;
+        jogador2Passou = false;
+    }
+
     public boolean ambosJogadoresPassaram() {
         return jogador1Passou && jogador2Passou;
     }
@@ -108,14 +113,14 @@ public class Rodada {
             : new ArrayList<>(cartasJogador2);
     }
 
-    public void alterarVidasDisputadas(int quantidade) {
-        if (vidasDisputadas + quantidade < 1) {
+    public void definirVidasDisputadas(int quantidade) {
+        if (quantidade < 1) {
             throw new IllegalArgumentException(
                 "A aposta não pode ser menor que uma vida."
             );
         }
 
-        vidasDisputadas += quantidade;
+        vidasDisputadas = quantidade;
     }
 
     public void definirLimite(int novoLimite) {

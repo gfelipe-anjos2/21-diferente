@@ -1,0 +1,290 @@
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #101a17, #172923, #0c1411);
+    color: #f5f5f5;
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+header {
+    width: 100%;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(5, 15, 11, 0.85);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+header h1 {
+    color: #d4af37;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+#nickname {
+    color: #b8c8be;
+    font-size: 15px;
+}
+
+/* ========================================
+   CONTEÚDO PRINCIPAL
+======================================== */
+
+main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 55px auto;
+}
+
+.titulo-menu {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.titulo-menu h2 {
+    color: #f1d477;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.titulo-menu p {
+    color: #b8c8be;
+    font-size: 16px;
+}
+
+/* ========================================
+   ÁREA DE AÇÕES
+======================================== */
+
+.acoes-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.card-menu {
+    background: rgba(24, 45, 35, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card-menu h3 {
+    color: #d4af37;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.card-menu p {
+    color: #c4d1c8;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   CAMPOS DE TEXTO
+======================================== */
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #496453;
+    border-radius: 7px;
+    background-color: #101d16;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+input::placeholder {
+    color: #819589;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #d4af37;
+    color: #172016;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+button:hover:not(:disabled) {
+    background: #f1d477;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.card-menu button {
+    width: 100%;
+}
+
+/* ========================================
+   LISTA DE SALAS
+======================================== */
+
+.secao-salas {
+    background: rgba(24, 45, 35, 0.95);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.cabecalho-salas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cabecalho-salas h3 {
+    color: #d4af37;
+    font-size: 22px;
+}
+
+#listaSalas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sala {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 17px;
+    background: #14251c;
+    border: 1px solid #385342;
+    border-radius: 9px;
+}
+
+.sala-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sala-info strong {
+    color: #f1d477;
+    font-size: 16px;
+}
+
+.sala-info span {
+    color: #b8c8be;
+    font-size: 13px;
+}
+
+.sala button {
+    min-width: 100px;
+}
+
+/* ========================================
+   MENSAGENS
+======================================== */
+
+#mensagem {
+    margin-top: 18px;
+    color: #f1d477;
+    text-align: center;
+    font-size: 14px;
+}
+
+.mensagem-vazia {
+    color: #aabbb0;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 14px;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #819589;
+    font-size: 12px;
+}
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
+
+@media (max-width: 700px) {
+    header {
+        padding: 18px 5%;
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    main {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .titulo-menu h2 {
+        font-size: 26px;
+    }
+
+    .acoes-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-salas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sala {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sala button {
+        width: 100%;
+    }
+}

@@ -1,6 +1,7 @@
 package com.vintediferente.model;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 public class Jogador {
 
     private Long id;
@@ -29,6 +30,12 @@ public class Jogador {
     }
 
     public void setVidas(int vidas) {
+        if (vidas < 0) {
+            throw new IllegalArgumentException(
+                "A quantidade de vidas não pode ser negativa."
+            );
+        }
+
         this.vidas = vidas;
     }
 
@@ -66,7 +73,7 @@ public class Jogador {
 
     public boolean removerPowerUp(Long id) {
         for (int i = 0; i < powerUps.size(); i++) {
-            if (powerUps.get(i).getId().equals(id)) {
+            if (Objects.equals(powerUps.get(i).getId(), id)) {
                 powerUps.remove(i);
                 return true;
             }

@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar | 21 Diferente</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: #101916;
+            color: #f2f0e8;
+            font-family: Arial, sans-serif;
+        }
+
+        .painel {
+            width: 100%;
+            max-width: 440px;
+            padding: 36px;
+            background: #1b2822;
+            border: 1px solid #35483d;
+            border-radius: 16px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo strong {
+            display: block;
+            color: #d8b65c;
+            font-size: 36px;
+        }
+
+        .logo h1 {
+            margin: 4px 0;
+            letter-spacing: 3px;
+        }
+
+        .logo p, .rodape {
+            color: #aab8ae;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+        }
+
+        .descricao {
+            color: #aab8ae;
+            margin-bottom: 24px;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            color: #f2f0e8;
+            background: #111b16;
+            border: 1px solid #526458;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #d8b65c;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #d8b65c;
+            color: #172019;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .mensagem {
+            min-height: 22px;
+            margin-top: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .rodape {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        a {
+            color: #e2c875;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="painel">
+        <header class="logo">
+            <strong>21</strong>
+            <h1>DIFERENTE</h1>
+            <p>O jogo onde cada escolha conta</p>
+        </header>
+
+        <h2>Bem-vindo de volta!</h2>
+        <p class="descricao">
+            Entre na sua conta para acessar o jogo.
+        </p>
+
+        <form id="formLogin">
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input
+                    type="password"
+                    id="senha"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <button type="submit" id="botaoLogin">
+                Entrar
+            </button>
+        </form>
+
+        <p id="mensagem" class="mensagem" role="status"></p>
+
+        <div class="rodape">
+            Ainda não possui uma conta?
+            <a href="/cadastro.html">Criar conta</a>
+        </div>
+    </main>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>

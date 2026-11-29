@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - 21 Diferente</title>
+    <link rel="stylesheet" href="/css/menu.css">
+</head>
+
+<body>
+    <header class="topo">
+        <div class="logo">
+            <span class="logo-numero">21</span>
+            <div>
+                <h1>DIFERENTE</h1>
+                <p>O jogo onde cada escolha conta</p>
+            </div>
+        </div>
+
+        <button id="logout" class="botao botao-sair">
+            Sair
+        </button>
+    </header>
+
+    <main class="container">
+        <section class="boas-vindas">
+            <h2>Bem-vindo, <span id="usuarioLogado">Jogador</span>!</h2>
+            <p>Escolha como deseja jogar.</p>
+        </section>
+
+        <section class="opcoes-menu">
+            <button id="criarSala" class="botao botao-dourado">
+                <span>＋</span>
+                Criar partida
+            </button>
+
+            <button id="procurarSalas" class="botao botao-dourado">
+                <span>⌕</span>
+                Procurar partidas
+            </button>
+        </section>
+
+        <section class="painel-salas">
+            <h2>Partidas disponíveis</h2>
+
+            <p id="mensagem" class="mensagem"></p>
+
+            <div id="listaSalas">
+                <p>Carregue a lista para encontrar partidas.</p>
+            </div>
+
+            <button id="atualizarSalas" class="botao">
+                Atualizar lista
+            </button>
+        </section>
+
+        <section class="painel-codigo">
+            <h2>Entrar por código</h2>
+
+            <label for="codigo">Código da partida</label>
+
+            <div class="campo-codigo">
+                <input
+                    type="text"
+                    id="codigo"
+                    maxlength="8"
+                    placeholder="Ex: A7B92C10"
+                >
+
+                <button id="entrarSala" class="botao botao-dourado">
+                    Entrar
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>21 Diferente · Escolha sua estratégia.</p>
+    </footer>
+
+    <script type="module" src="/js/menu.js"></script>
+</body>
+</html>

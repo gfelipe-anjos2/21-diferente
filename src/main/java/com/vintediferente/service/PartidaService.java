@@ -45,9 +45,9 @@ public class PartidaService {
         List<Carta> cartas = cartaService.carregarCartas();
         List<PowerUp> powerUps = powerUpService.listarTodos();
 
-        if (cartas.isEmpty()) {
+        if (cartas.size() < 4) {
             throw new IllegalStateException(
-                "Não existem cartas cadastradas."
+                "São necessárias pelo menos quatro cartas cadastradas."
             );
         }
 
@@ -139,5 +139,18 @@ public class PartidaService {
         }
 
         return partida;
+    }
+    public Map<String, Partida> listarPartidasDisponiveis() {
+        Map<String, Partida> disponiveis = new ConcurrentHashMap<>();
+
+        partidas.forEach((codigo, partida) -> {
+            synchronized (partida) {
+                if (partida.getStatus() == StatusPartida.AGUARDANDO_JOGADOR) {
+                    disponiveis.put(codigo, partida);
+                }
+            }
+        });
+
+        return disponiveis;
     }
 }

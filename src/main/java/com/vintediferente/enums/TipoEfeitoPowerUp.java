@@ -24,6 +24,8 @@ public enum TipoEfeitoPowerUp {
                 return tipo;
             }
         }
-        return null;
+        throw new IllegalArgumentException(
+            "Código de efeito inválido: " + codigo
+        );
     }
 }

@@ -5,64 +5,223 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>21 Diferente - Partida</title>
+    <link rel="stylesheet" href="/css/partida.css">
 </head>
+
 <body>
+    <header class="topo">
+        <div class="logo">
+            <span class="logo-numero">21</span>
+            <div>
+                <h1>DIFERENTE</h1>
+                <p>O jogo onde cada escolha conta</p>
+            </div>
+        </div>
 
-    <h1>21 Diferente</h1>
+        <div class="acoes-topo">
+            <div class="status-conexao">
+                <span class="status-indicador"></span>
+                <span id="conexao">Desconectado</span>
+            </div>
 
-    <section>
-        <h2>Conectar à partida</h2>
+            <span id="usuarioLogado">Jogador</span>
+        </div>
+    </header>
 
-        <label for="codigo">Código da partida:</label>
-        <input type="text" id="codigo" placeholder="Ex: A7B92C10">
+    <main class="container">
 
-        <label for="contaId">ID da sua conta:</label>
-        <input type="number" id="contaId" placeholder="ID da conta">
+        <!-- Informações da rodada -->
+        <section class="painel-rodada">
+            <div class="info-rodada">
+                <span class="etiqueta">RODADA</span>
+                <strong id="numeroRodada">-</strong>
+            </div>
 
-        <button id="conectar">Conectar</button>
+            <div class="info-rodada destaque">
+                <span class="etiqueta">VIDAS EM DISPUTA</span>
+                <strong id="aposta">-</strong>
+            </div>
 
-        <p id="conexao">Desconectado</p>
-    </section>
+            <div class="info-rodada">
+                <span class="etiqueta">LIMITE</span>
+                <strong id="limite">-</strong>
+            </div>
+        </section>
 
-    <hr>
+        <!-- Mesa dos jogadores -->
+        <section class="mesa">
 
-    <section>
-        <h2>Jogadores</h2>
+            <!-- Jogador 1 -->
+            <div class="jogador">
+                <div class="jogador-cabecalho">
+                    <div class="avatar">1</div>
 
-        <p id="jogador1">Jogador 1: aguardando</p>
-        <p id="jogador2">Jogador 2: aguardando</p>
+                    <div>
+                        <span class="etiqueta">JOGADOR 1</span>
+                        <h2 id="jogador1">Aguardando</h2>
+                    </div>
+                </div>
 
-        <p id="vidas1">Vidas do jogador 1: -</p>
-        <p id="vidas2">Vidas do jogador 2: -</p>
-    </section>
+                <div class="vidas">
+                    <span>♥</span>
+                    <strong id="vidas1">-</strong>
+                    <small>vidas</small>
+                </div>
 
-    <hr>
+                <div class="pontuacao">
+                    <span>PONTUAÇÃO</span>
+                    <strong id="pontos1">0</strong>
+                </div>
 
-    <section>
-        <h2>Rodada</h2>
+                <div class="area-cartas">
+                    <span class="etiqueta">
+                        SUAS CARTAS / CARTAS DO JOGADOR 1
+                    </span>
 
-        <p id="numeroRodada">Rodada: -</p>
-        <p id="aposta">Vidas em disputa: -</p>
-        <p id="limite">Limite: -</p>
+                    <div id="cartas1" class="lista-cartas"></div>
+                </div>
+            </div>
 
-        <p id="pontos1">Pontos do jogador 1: -</p>
-        <p id="pontos2">Pontos do jogador 2: -</p>
+            <!-- Centro da mesa -->
+            <div class="centro-mesa">
+                <div class="simbolo">21</div>
+                <span class="etiqueta">21 DIFERENTE</span>
+                <div class="linha-decorativa"></div>
+                <p id="vez">Aguardando partida...</p>
+            </div>
 
-        <p id="vez">Vez de: -</p>
-    </section>
+            <!-- Jogador 2 -->
+            <div class="jogador">
+                <div class="jogador-cabecalho">
+                    <div class="avatar">2</div>
 
-    <hr>
+                    <div>
+                        <span class="etiqueta">JOGADOR 2</span>
+                        <h2 id="jogador2">Aguardando</h2>
+                    </div>
+                </div>
 
-    <section>
-        <h2>Jogar</h2>
+                <div class="vidas">
+                    <span>♥</span>
+                    <strong id="vidas2">-</strong>
+                    <small>vidas</small>
+                </div>
 
-        <button id="comprar" disabled>Comprar carta</button>
-        <button id="passar" disabled>Passar a vez</button>
+                <div class="pontuacao">
+                    <span>PONTUAÇÃO</span>
+                    <strong id="pontos2">0</strong>
+                </div>
 
-        <p id="mensagem"></p>
-    </section>
+                <div class="area-cartas">
+                    <span class="etiqueta">CARTAS DO JOGADOR 2</span>
+                    <div id="cartas2" class="lista-cartas"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Ações do jogador -->
+        <section class="painel-acoes">
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">SUA JOGADA</span>
+                    <h2>O que deseja fazer?</h2>
+                </div>
+            </div>
+
+            <div class="botoes-jogo">
+                <button
+                    id="comprar"
+                    class="botao botao-comprar"
+                    disabled
+                >
+                    <span class="icone-botao">＋</span>
+                    Comprar carta
+                </button>
+
+                <button
+                    id="passar"
+                    class="botao botao-passar"
+                    disabled
+                >
+                    Passar a vez
+                </button>
+            </div>
+
+            <p id="mensagem" class="mensagem"></p>
+        </section>
+
+        <!-- Inventário de Power-Ups -->
+        <section class="painel-powerups">
+            <div class="titulo-secao">
+                <div>
+                    <span class="etiqueta">SEU INVENTÁRIO</span>
+                    <h2>Meus Power-Ups</h2>
+                    <p>
+                        Use suas habilidades para mudar o rumo da rodada.
+                    </p>
+                </div>
+            </div>
+
+            <div id="powerUps" class="lista-powerups">
+                <p>Carregando seus Power-Ups...</p>
+            </div>
+        </section>
+
+        <!-- Apresentação do resultado -->
+        <section id="painelResultado" class="painel-resultado" hidden>
+            <div class="conteudo-resultado">
+                <span class="etiqueta">RESULTADO</span>
+
+                <h2 id="tituloResultado">Resultado da rodada</h2>
+
+                <p id="descricaoResultado"></p>
+
+                <div class="placar-resultado">
+                    <div>
+                        <span id="nomeResultado1">Jogador 1</span>
+                        <strong id="pontosResultado1">0</strong>
+                    </div>
+
+                    <span class="separador-placar">×</span>
+
+                    <div>
+                        <span id="nomeResultado2">Jogador 2</span>
+                        <strong id="pontosResultado2">0</strong>
+                    </div>
+                </div>
+
+                <p id="vidasResultado"></p>
+
+                <p id="estadoConfirmacao">
+                    Escolha o que deseja fazer.
+                </p>
+
+                <div class="botoes-resultado">
+                    <button
+                        id="botaoResultado"
+                        class="botao botao-dourado"
+                    >
+                        Continuar
+                    </button>
+
+                    <button
+                        id="botaoVoltarMenu"
+                        class="botao botao-passar"
+                    >
+                        Voltar ao menu
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>21 Diferente · Escolha sua estratégia.</p>
+    </footer>
 
     <script type="module" src="/js/partida.js"></script>
-
 </body>
 </html>

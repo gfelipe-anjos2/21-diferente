@@ -1,6 +1,7 @@
 package com.vintediferente.model;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -21,6 +22,13 @@ public class Partida {
 
     private int numeroRodada;
     private int vidasEmDisputa;
+
+    private ResultadoRodada resultadoRodada;
+    private Jogador vencedorPartida;
+
+    private boolean aguardandoConfirmacaoResultado;
+    private Boolean decisaoJogador1;
+    private Boolean decisaoJogador2;
 
     public Partida(Jogador jogador1, List<Carta> cartasDisponiveis) {
         this.jogador1 = jogador1;
@@ -69,12 +77,39 @@ public class Partida {
     private void iniciarRodada(boolean distribuirNovosPowerUps) {
         cartasDisponiveis = new ArrayList<>(baralhoCompleto);
 
+        // Embaralha as cartas antes de cada rodada.
+        Collections.shuffle(cartasDisponiveis);
+
         rodadaAtual = new Rodada(numeroRodada, vidasEmDisputa);
+
+        distribuirCartasIniciais();
 
         if (distribuirNovosPowerUps) {
             distribuirPowerUps(jogador1);
             distribuirPowerUps(jogador2);
         }
+    }
+
+    private void distribuirCartasIniciais() {
+        if (cartasDisponiveis.size() < 4) {
+            throw new IllegalStateException(
+                "Não há cartas suficientes para iniciar a rodada."
+            );
+        }
+
+        // Primeira carta de cada jogador.
+        Carta primeiraJogador1 = cartasDisponiveis.remove(0);
+        Carta primeiraJogador2 = cartasDisponiveis.remove(0);
+
+        // Segunda carta de cada jogador.
+        Carta segundaJogador1 = cartasDisponiveis.remove(0);
+        Carta segundaJogador2 = cartasDisponiveis.remove(0);
+
+        rodadaAtual.adicionarCartaJogador1(primeiraJogador1);
+        rodadaAtual.adicionarCartaJogador2(primeiraJogador2);
+
+        rodadaAtual.adicionarCartaJogador1(segundaJogador1);
+        rodadaAtual.adicionarCartaJogador2(segundaJogador2);
     }
 
     public Carta comprarCarta() {
@@ -113,18 +148,40 @@ public class Partida {
         rodadaAtual.passarVez();
     }
 
-    public void encerrarRodada() {
+   public void encerrarRodada() {
         if (status != StatusPartida.EM_ANDAMENTO) {
             throw new IllegalStateException(
                 "A partida não está em andamento."
             );
         }
 
+        if (aguardandoConfirmacaoResultado) {
+            throw new IllegalStateException(
+                "Aguardando os jogadores confirmarem o resultado."
+            );
+        }
+
+        int pontosJogador1 = rodadaAtual.getPontosJogador(true);
+        int pontosJogador2 = rodadaAtual.getPontosJogador(false);
+        int numeroRodadaEncerrada = numeroRodada;
+
         int resultado = rodadaAtual.verificarVencedor();
 
-        // Empate: repete a mesma rodada.
+        decisaoJogador1 = null;
+        decisaoJogador2 = null;
+        aguardandoConfirmacaoResultado = true;
+
+        // Empate: aguarda os dois jogadores antes de repetir a rodada.
         if (resultado == 0) {
-            iniciarRodada(false);
+            resultadoRodada = new ResultadoRodada(
+                numeroRodadaEncerrada,
+                0,
+                pontosJogador1,
+                pontosJogador2,
+                0,
+                false
+            );
+
             return;
         }
 
@@ -140,19 +197,23 @@ public class Partida {
         }
 
         int vidasPerdidas = perdedor.perderVidas(vidasEmDisputa);
-
         vencedor.adicionarVidas(vidasPerdidas);
 
-        if (perdedor.getVidas() == 0) {
+        boolean partidaFinalizada = perdedor.getVidas() == 0;
+
+        resultadoRodada = new ResultadoRodada(
+            numeroRodadaEncerrada,
+            resultado,
+            pontosJogador1,
+            pontosJogador2,
+            vidasPerdidas,
+            partidaFinalizada
+        );
+
+        if (partidaFinalizada) {
             status = StatusPartida.FINALIZADA;
-            return;
+            vencedorPartida = vencedor;
         }
-
-        // Prepara a próxima rodada.
-        numeroRodada++;
-        vidasEmDisputa++;
-
-        iniciarRodada();
     }
 
     public Jogador getAdversario(Jogador jogador) {
@@ -209,14 +270,16 @@ public class Partida {
     }
 
     public void alterarVidasEmDisputa(int quantidade) {
+
         int novaQuantidade = vidasEmDisputa + quantidade;
 
         if (novaQuantidade < 1) {
             novaQuantidade = 1;
         }
 
-        rodadaAtual.alterarVidasDisputadas(novaQuantidade);
-        vidasEmDisputa = rodadaAtual.getVidasDisputadas();
+        rodadaAtual.definirVidasDisputadas(novaQuantidade);
+
+        vidasEmDisputa = novaQuantidade;
     }
 
 
@@ -330,6 +393,66 @@ public class Partida {
         }
     }
 
+    public void registrarDecisaoResultado(
+        Jogador jogador,
+        boolean continuar
+    ) {
+        if (!aguardandoConfirmacaoResultado || resultadoRodada == null) {
+            throw new IllegalStateException(
+                "Não há resultado aguardando confirmação."
+            );
+        }
+
+        if (jogador == jogador1) {
+            if (decisaoJogador1 != null) {
+                throw new IllegalStateException(
+                    "Você já confirmou sua decisão."
+                );
+            }
+
+            decisaoJogador1 = continuar;
+
+        } else if (jogador == jogador2) {
+            if (decisaoJogador2 != null) {
+                throw new IllegalStateException(
+                    "Você já confirmou sua decisão."
+                );
+            }
+
+            decisaoJogador2 = continuar;
+
+        } else {
+            throw new IllegalArgumentException(
+                "Jogador não pertence a esta partida."
+            );
+        }
+
+        if (decisaoJogador1 == null || decisaoJogador2 == null) {
+            return;
+        }
+
+        if (!decisaoJogador1 || !decisaoJogador2
+                || resultadoRodada.partidaFinalizada()) {
+            status = StatusPartida.FINALIZADA;
+            aguardandoConfirmacaoResultado = false;
+            return;
+        }
+
+        boolean empate = resultadoRodada.vencedor() == 0;
+
+        if (!empate) {
+            numeroRodada++;
+            vidasEmDisputa++;
+        }
+
+        iniciarRodada(!empate);
+
+        resultadoRodada = null;
+        aguardandoConfirmacaoResultado = false;
+        decisaoJogador1 = null;
+        decisaoJogador2 = null;
+    }
+
     public Jogador getJogador1() {
         return jogador1;
     }
@@ -353,4 +476,32 @@ public class Partida {
     public int getVidasEmDisputa() {
         return vidasEmDisputa;
     }
+
+    public ResultadoRodada getResultadoRodada() {
+        return resultadoRodada;
+    }
+
+    public Jogador getVencedorPartida() {
+        return vencedorPartida;
+    }
+
+    public boolean isAguardandoConfirmacaoResultado() {
+        return aguardandoConfirmacaoResultado;
+    }
+
+    public boolean isJogador1ConfirmouResultado() {
+        return decisaoJogador1 != null;
+    }
+
+    public boolean isJogador2ConfirmouResultado() {
+        return decisaoJogador2 != null;
+    }
+    public record ResultadoRodada(
+        int numeroRodada,
+        int vencedor,
+        int pontosJogador1,
+        int pontosJogador2,
+        int vidasTransferidas,
+        boolean partidaFinalizada
+    ) {}
 }
