@@ -5,6 +5,7 @@ let cliente = null;
 let codigoPartida = "";
 let inscricao = null;
 let partidaEmAndamento = false;
+let minhaVez = false;
 let contaId = null;
 let resultadoExibido = null;
 let decisaoEnviada = false;
@@ -196,7 +197,7 @@ function renderizarPowerUps(powerUps) {
         const botao = document.createElement("button");
         botao.className = "botao-powerup";
         botao.textContent = "Usar Power-Up";
-        botao.disabled = !partidaEmAndamento;
+        botao.disabled = !partidaEmAndamento || !minhaVez;
 
         botao.addEventListener("click", () => {
             usarPowerUp(powerUp.id);
@@ -220,6 +221,12 @@ function usarPowerUp(powerUpId) {
     if (!partidaEmAndamento) {
         elemento("mensagem").textContent =
             "A partida não está em andamento.";
+        return;
+    }
+
+    if (!minhaVez) {
+        elemento("mensagem").textContent =
+            "Aguarde sua vez para usar um Power-Up.";
         return;
     }
 
@@ -307,6 +314,14 @@ function renderizarCartas(containerId, cartas) {
 // ========================================
 
 function atualizarTela(estado) {
+
+    if (estado.status === "AGUARDANDO_JOGADOR") {
+        window.location.replace(
+            `/lobby.html?codigo=${encodeURIComponent(codigoPartida)}`
+        );
+        return;
+    }
+
     elemento("jogador1").textContent =
         estado.jogador1 || "Aguardando";
 
@@ -353,8 +368,28 @@ function atualizarTela(estado) {
     estado.status === "EM_ANDAMENTO" &&
         !estado.aguardandoConfirmacaoResultado;
 
-    elemento("comprar").disabled = !partidaEmAndamento;
-    elemento("passar").disabled = !partidaEmAndamento;
+    minhaVez =
+        estado.vezJogador1 === estado.souJogador1;
+    const painelJogador1 = elemento("painelJogador1");
+    const painelJogador2 = elemento("painelJogador2");
+
+    painelJogador1.classList.toggle(
+        "jogador-ativo",
+        estado.status === "EM_ANDAMENTO" &&
+        estado.vezJogador1
+    );
+
+    painelJogador2.classList.toggle(
+        "jogador-ativo",
+        estado.status === "EM_ANDAMENTO" &&
+        !estado.vezJogador1
+    );
+
+    elemento("comprar").disabled =
+        !partidaEmAndamento || !minhaVez;
+
+    elemento("passar").disabled =
+        !partidaEmAndamento || !minhaVez;
 
     consultarPowerUps();
 
@@ -376,6 +411,7 @@ window.addEventListener("beforeunload", () => {
 });
 
 
+
 function mostrarResultado(estado) {
     const resultado = estado.resultadoRodada;
     const painel = elemento("painelResultado");
@@ -386,6 +422,62 @@ function mostrarResultado(estado) {
         decisaoEnviada = false;
         return;
     }
+
+    const botaoContinuar = elemento("botaoResultado");
+    const botaoVoltar = elemento("botaoVoltarMenu");
+    const mensagem = elemento("estadoConfirmacao");
+
+    painel.hidden = false;
+
+    // ========================================
+    // VITÓRIA POR ABANDONO
+    // ========================================
+
+    if (estado.motivoFinalizacao === "ABANDONO") {
+
+        const identificador = "ABANDONO";
+
+        if (resultadoExibido !== identificador) {
+            resultadoExibido = identificador;
+
+            elemento("tituloResultado").textContent =
+                `${estado.vencedorPartida} venceu por abandono!`;
+
+            elemento("descricaoResultado").textContent =
+                `${estado.jogadorDesconectado} saiu da partida.`;
+
+            elemento("vidasResultado").textContent =
+                "A partida foi encerrada após o tempo de reconexão.";
+
+            elemento("nomeResultado1").textContent =
+                estado.jogador1 || "Jogador 1";
+
+            elemento("nomeResultado2").textContent =
+                estado.jogador2 || "Jogador 2";
+
+            elemento("pontosResultado1").textContent =
+                resultado.pontosJogador1;
+
+            elemento("pontosResultado2").textContent =
+                resultado.pontosJogador2;
+        }
+
+        botaoContinuar.hidden = true;
+        botaoContinuar.disabled = true;
+
+        botaoVoltar.hidden = false;
+        botaoVoltar.disabled = false;
+        botaoVoltar.textContent = "Voltar ao lobby";
+
+        mensagem.textContent =
+            "Seu adversário não reconectou dentro de 10 segundos. Você venceu!";
+
+        return;
+    }
+
+    // ========================================
+    // RESULTADO NORMAL
+    // ========================================
 
     const identificador = JSON.stringify(resultado);
 
@@ -427,12 +519,6 @@ function mostrarResultado(estado) {
         }
     }
 
-    painel.hidden = false;
-
-    const botaoContinuar = elemento("botaoResultado");
-    const botaoVoltar = elemento("botaoVoltarMenu");
-    const mensagem = elemento("estadoConfirmacao");
-
     const souJogador1 = estado.souJogador1;
 
     const euConfirmei = souJogador1
@@ -443,7 +529,6 @@ function mostrarResultado(estado) {
         ? estado.jogador2ConfirmouResultado
         : estado.jogador1ConfirmouResultado;
 
-    // Os dois já decidiram.
     if (
         estado.jogador1ConfirmouResultado &&
         estado.jogador2ConfirmouResultado
@@ -455,7 +540,6 @@ function mostrarResultado(estado) {
         return;
     }
 
-    // Este jogador já confirmou.
     if (euConfirmei || decisaoEnviada) {
         botaoContinuar.disabled = true;
         botaoVoltar.disabled = true;
@@ -490,6 +574,7 @@ function mostrarResultado(estado) {
     }
 }
 
+
 function confirmarResultado(continuar) {
     if (!cliente || !cliente.connected) {
         elemento("estadoConfirmacao").textContent =
@@ -523,7 +608,12 @@ elemento("botaoResultado").addEventListener("click", () => {
 });
 
 elemento("botaoVoltarMenu").addEventListener("click", () => {
-    confirmarResultado(false);
+
+    if (cliente) {
+        cliente.deactivate();
+    }
+
+    window.location.replace("/menu.html");
 });
 
 

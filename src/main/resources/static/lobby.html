@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lobby - 21 Diferente</title>
+    <link rel="stylesheet" href="/css/lobby.css">
+</head>
+<body>
+    <main class="lobby-container">
+        <header class="lobby-header">
+            <h1>21 Diferente</h1>
+            <p>Sala de espera</p>
+        </header>
+
+        <section class="codigo-container">
+            <span>Código da sala</span>
+            <div class="codigo-linha">
+                <strong id="codigoSala">--------</strong>
+                <button id="copiarCodigo" type="button">Copiar</button>
+            </div>
+        </section>
+
+        <section class="jogadores-container">
+            <article class="jogador-card">
+                <span class="jogador-numero">JOGADOR 1</span>
+                <h2 id="jogador1">Carregando...</h2>
+                <span class="jogador-status conectado">Criador da sala</span>
+            </article>
+
+            <div class="separador-jogadores">VS</div>
+
+            <article class="jogador-card">
+                <span class="jogador-numero">JOGADOR 2</span>
+                <h2 id="jogador2">Aguardando jogador...</h2>
+                <span id="statusJogador2" class="jogador-status">
+                    Aguardando entrada
+                </span>
+            </article>
+        </section>
+
+        <p id="mensagemLobby" role="status">
+            Aguardando o segundo jogador...
+        </p>
+
+        <button id="iniciarPartida" type="button" hidden disabled>
+            Iniciar partida
+        </button>
+
+        <p id="avisoJogador2" hidden>
+            O jogador 1 iniciará a partida quando estiver pronto.
+        </p>
+
+        <button id="voltarMenu" class="botao-secundario" type="button">
+            Voltar ao menu
+        </button>
+    </main>
+
+    <script type="module" src="/js/lobby.js"></script>
+</body>
+</html>

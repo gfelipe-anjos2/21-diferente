@@ -1,4 +1,8 @@
 
+/* ========================================
+   IDENTIDADE VISUAL
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,24 +10,27 @@
 }
 
 :root {
-    --fundo: #101713;
-    --painel: #19231d;
-    --painel-claro: #202d25;
-    --dourado: #d6ad58;
-    --dourado-claro: #f0cf83;
-    --verde: #3b9b68;
-    --texto: #f2f0e8;
-    --texto-secundario: #a8b0a9;
-    --borda: #344238;
+    --fundo: #0b0b0d;
+    --painel: #191919;
+    --painel-claro: #242424;
+    --dourado: #d4af37;
+    --dourado-claro: #f1d477;
+    --texto: #f5f5f5;
+    --texto-secundario: #aaaaaa;
+    --borda: #39342a;
 }
 
 body {
     min-height: 100vh;
     background:
-        radial-gradient(ellipse at top, #263c2d 0%, #101713 65%);
+        radial-gradient(ellipse at top, #242019 0%, #0b0b0d 65%);
     color: var(--texto);
     font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ========================================
+   CABEÇALHO
+======================================== */
 
 .topo {
     min-height: 90px;
@@ -32,7 +39,7 @@ body {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid var(--borda);
-    background: rgba(12, 19, 15, 0.8);
+    background: rgba(8, 8, 8, 0.95);
 }
 
 .logo {
@@ -50,6 +57,7 @@ body {
 .logo h1 {
     font-size: 20px;
     letter-spacing: 4px;
+    color: var(--dourado-claro);
 }
 
 .logo p {
@@ -81,15 +89,21 @@ body {
 
 .botao-sair {
     background: transparent;
-    border: 1px solid var(--borda);
-    color: var(--texto);
+    border: 1px solid var(--dourado);
+    border-radius: 7px;
+    color: var(--dourado-claro);
     padding: 10px 16px;
+    cursor: pointer;
 }
 
 .botao-sair:hover {
-    border-color: var(--dourado);
-    color: var(--dourado-claro);
+    background: var(--dourado);
+    color: #17130a;
 }
+
+/* ========================================
+   CONTEÚDO PRINCIPAL
+======================================== */
 
 .container {
     width: min(1100px, 92%);
@@ -124,6 +138,10 @@ body {
     font-size: 13px;
 }
 
+/* ========================================
+   CAMPOS E BOTÕES
+======================================== */
+
 .campos-conexao {
     display: flex;
     align-items: end;
@@ -146,7 +164,7 @@ body {
 input {
     width: 100%;
     padding: 13px;
-    background: #101713;
+    background: #101010;
     border: 1px solid var(--borda);
     border-radius: 8px;
     color: white;
@@ -178,8 +196,12 @@ input:focus {
 
 .botao-dourado {
     background: var(--dourado);
-    color: #201a0e;
+    color: #17130a;
 }
+
+/* ========================================
+   INFORMAÇÕES DA RODADA
+======================================== */
 
 .painel-rodada {
     display: grid;
@@ -210,6 +232,10 @@ input:focus {
     letter-spacing: 2px;
 }
 
+/* ========================================
+   MESA E JOGADORES
+======================================== */
+
 .mesa {
     display: grid;
     grid-template-columns: 1fr 0.8fr 1fr;
@@ -219,6 +245,31 @@ input:focus {
 
 .jogador {
     padding: 24px;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.jogador.jogador-ativo {
+    border-color: var(--dourado);
+    box-shadow: 0 0 22px rgba(212, 175, 55, 0.18);
+    transform: translateY(-3px);
+}
+
+.jogador.jogador-ativo .avatar {
+    background: var(--dourado);
+    color: #17130a;
+}
+
+.jogador.jogador-ativo::after {
+    content: "VEZ DE JOGAR";
+    display: block;
+    margin-top: 15px;
+    color: var(--dourado-claro);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .jogador-cabecalho {
@@ -286,6 +337,10 @@ input:focus {
     color: var(--dourado-claro);
 }
 
+/* ========================================
+   CENTRO DA MESA
+======================================== */
+
 .centro-mesa {
     display: flex;
     flex-direction: column;
@@ -299,7 +354,7 @@ input:focus {
     font-size: 58px;
     font-weight: 900;
     color: var(--dourado);
-    text-shadow: 0 0 25px rgba(214, 173, 88, 0.2);
+    text-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
 }
 
 .linha-decorativa {
@@ -314,6 +369,10 @@ input:focus {
     font-size: 13px;
     line-height: 1.5;
 }
+
+/* ========================================
+   AÇÕES DO JOGO
+======================================== */
 
 .painel-acoes,
 .painel-powerups {
@@ -338,14 +397,15 @@ input:focus {
 }
 
 .botao-comprar {
-    background: var(--verde);
-    color: white;
+    background: var(--dourado);
+    color: #17130a;
     flex: 1;
 }
 
 .botao-passar {
-    background: #303c34;
+    background: #333333;
     color: white;
+    border: 1px solid #55504a;
     flex: 1;
 }
 
@@ -361,6 +421,10 @@ input:focus {
     font-size: 13px;
 }
 
+/* ========================================
+   POWER-UPS
+======================================== */
+
 .lista-powerups {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -373,6 +437,12 @@ input:focus {
     background: var(--painel-claro);
     border: 1px solid var(--borda);
     border-radius: 10px;
+    transition: 0.2s;
+}
+
+.powerup-card:hover {
+    border-color: var(--dourado);
+    transform: translateY(-2px);
 }
 
 .powerup-card h3 {
@@ -397,12 +467,186 @@ input:focus {
     color: var(--dourado-claro);
     border-radius: 7px;
     cursor: pointer;
+    transition: 0.2s;
+}
+
+.botao-powerup:hover:not(:disabled) {
+    background: var(--dourado);
+    color: #17130a;
 }
 
 .botao-powerup:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
+
+/* ========================================
+   CARTAS
+======================================== */
+
+.area-cartas {
+    margin-top: 22px;
+}
+
+.lista-cartas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.carta {
+    width: 65px;
+    height: 95px;
+    padding: 8px;
+    border-radius: 9px;
+    background: #f5f0df;
+    color: #202020;
+    border: 2px solid #d4af37;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s;
+}
+
+.carta:hover {
+    transform: translateY(-5px);
+}
+
+.carta-nome {
+    font-size: 10px;
+    text-align: center;
+}
+
+.carta-valor {
+    font-size: 27px;
+}
+
+.carta-oculta {
+    background: #24201a;
+    color: var(--dourado-claro);
+    border: 2px solid var(--dourado);
+    font-size: 35px;
+    font-weight: bold;
+    justify-content: center;
+}
+
+/* ========================================
+   RESULTADO DA RODADA
+======================================== */
+
+.painel-resultado {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(6px);
+}
+
+.painel-resultado[hidden] {
+    display: none;
+}
+
+.conteudo-resultado {
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    text-align: center;
+    background: #191919;
+    border: 2px solid var(--dourado);
+    border-radius: 18px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+    animation: aparecerResultado 0.3s ease;
+}
+
+.conteudo-resultado h2 {
+    margin: 18px 0;
+    color: var(--dourado-claro);
+    font-size: 27px;
+}
+
+.conteudo-resultado p {
+    color: #cccccc;
+    line-height: 1.5;
+}
+
+.placar-resultado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin: 28px 0;
+}
+
+.placar-resultado div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.placar-resultado div span {
+    color: #cccccc;
+    font-size: 14px;
+}
+
+.placar-resultado strong {
+    color: var(--dourado-claro);
+    font-size: 34px;
+}
+
+.separador-placar {
+    color: var(--dourado) !important;
+    font-size: 24px !important;
+}
+
+#vidasResultado {
+    margin-bottom: 20px;
+}
+
+#estadoConfirmacao {
+    margin: 22px 0;
+    color: var(--dourado-claro);
+    font-weight: bold;
+}
+
+.botoes-resultado {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.botoes-resultado button {
+    min-width: 170px;
+}
+
+.botoes-resultado button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@keyframes aparecerResultado {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
 
 footer {
     padding: 25px;
@@ -411,6 +655,10 @@ footer {
     font-size: 12px;
     border-top: 1px solid var(--borda);
 }
+
+/* ========================================
+   RESPONSIVIDADE
+======================================== */
 
 @media (max-width: 700px) {
     .topo {
@@ -469,244 +717,14 @@ footer {
     .painel-conexao {
         padding: 19px;
     }
-    
+
     .acoes-topo {
-    gap: 10px;
+        gap: 10px;
     }
 
     .botao-sair {
         padding: 9px 12px;
         font-size: 12px;
-    }
-}
-
-    .area-cartas {
-        margin-top: 22px;
-    }
-
-    .lista-cartas {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 12px;
-    }
-
-    .carta {
-        width: 65px;
-        height: 95px;
-        padding: 8px;
-        border-radius: 9px;
-        background: #f5f0df;
-        color: #20252d;
-        border: 2px solid #d4b76a;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .carta-nome {
-        font-size: 10px;
-        text-align: center;
-    }
-
-    .carta-valor {
-        font-size: 27px;
-    }
-
-    .carta-oculta {
-        background: #26364b;
-        color: #f5d77b;
-        border: 2px solid #d4b76a;
-        font-size: 35px;
-        font-weight: bold;
-        justify-content: center;
-    }
-
-
-/* ========================================
-   PAINEL DE RESULTADOS
-======================================== */
-
-.painel-resultado {
-    width: 90%;
-    max-width: 550px;
-    margin: 30px auto;
-    padding: 30px;
-    text-align: center;
-    background: #182d23;
-    border: 2px solid #d4af37;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-.painel-resultado[hidden] {
-    display: none;
-}
-
-.painel-resultado h2 {
-    margin: 15px 0;
-    color: #f1d477;
-    font-size: 26px;
-}
-
-.painel-resultado p {
-    color: #c4d1c8;
-    line-height: 1.5;
-}
-
-.placar-resultado {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-    margin: 25px 0;
-}
-
-.placar-resultado div {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.placar-resultado span {
-    color: #c4d1c8;
-    font-size: 14px;
-}
-
-.placar-resultado strong {
-    color: #f1d477;
-    font-size: 32px;
-}
-
-.separador-placar {
-    font-size: 22px !important;
-    color: #d4af37 !important;
-}
-
-#vidasResultado {
-    margin-bottom: 22px;
-}
-
-#botaoResultado {
-    min-width: 180px;
-}
-
-/* ========================================
-   PAINEL CENTRAL DE RESULTADO
-======================================== */
-
-.painel-resultado {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(5px);
-}
-
-.painel-resultado[hidden] {
-    display: none;
-}
-
-.conteudo-resultado {
-    width: 100%;
-    max-width: 550px;
-    padding: 35px;
-
-    text-align: center;
-
-    background: #182d23;
-    border: 2px solid #d4af37;
-    border-radius: 18px;
-
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
-
-    animation: aparecerResultado 0.3s ease;
-}
-
-.conteudo-resultado h2 {
-    margin: 18px 0;
-    color: #f1d477;
-    font-size: 27px;
-}
-
-.conteudo-resultado p {
-    color: #c4d1c8;
-    line-height: 1.5;
-}
-
-.placar-resultado {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    margin: 28px 0;
-}
-
-.placar-resultado div {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.placar-resultado div span {
-    color: #c4d1c8;
-    font-size: 14px;
-}
-
-.placar-resultado strong {
-    color: #f1d477;
-    font-size: 34px;
-}
-
-.separador-placar {
-    color: #d4af37 !important;
-    font-size: 24px !important;
-}
-
-#vidasResultado {
-    margin-bottom: 20px;
-}
-
-#estadoConfirmacao {
-    margin: 22px 0;
-    color: #f1d477;
-    font-weight: bold;
-}
-
-.botoes-resultado {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.botoes-resultado button {
-    min-width: 170px;
-}
-
-.botoes-resultado button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-@keyframes aparecerResultado {
-    from {
-        opacity: 0;
-        transform: scale(0.92);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
     }
 }
 

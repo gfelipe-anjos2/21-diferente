@@ -18,67 +18,111 @@
             </div>
         </div>
 
-        <button id="logout" class="botao botao-sair">
-            Sair
-        </button>
+        <nav class="acoes-conta">
+            <a href="/login.html" id="botaoLogin" class="botao botao-conta">
+                Login
+            </a>
+
+            <a href="/cadastro.html" id="botaoCadastro" class="botao botao-conta">
+                Cadastro
+            </a>
+
+            <button id="logout" class="botao botao-conta" hidden>
+                Sair
+            </button>
+        </nav>
     </header>
 
     <main class="container">
-        <section class="boas-vindas">
-            <h2>Bem-vindo, <span id="usuarioLogado">Jogador</span>!</h2>
-            <p>Escolha como deseja jogar.</p>
-        </section>
 
-        <section class="opcoes-menu">
-            <button id="criarSala" class="botao botao-dourado">
-                <span>＋</span>
-                Criar partida
-            </button>
-
-            <button id="procurarSalas" class="botao botao-dourado">
-                <span>⌕</span>
-                Procurar partidas
-            </button>
-        </section>
-
-        <section class="painel-salas">
-            <h2>Partidas disponíveis</h2>
-
-            <p id="mensagem" class="mensagem"></p>
-
-            <div id="listaSalas">
-                <p>Carregue a lista para encontrar partidas.</p>
+        <!-- MENU INICIAL -->
+        <section id="menuInicial" class="menu-inicial">
+            <div class="boas-vindas">
+                <h2>Bem-vindo ao 21 Diferente!</h2>
+                <p>Escolha como deseja jogar.</p>
             </div>
 
-            <button id="atualizarSalas" class="botao">
-                Atualizar lista
-            </button>
-        </section>
+            <div class="opcoes-menu">
+                <button id="criarSala" class="botao botao-dourado">
+                    <span>＋</span>
+                    Criar partida
+                </button>
 
-        <section class="painel-codigo">
-            <h2>Entrar por código</h2>
-
-            <label for="codigo">Código da partida</label>
-
-            <div class="campo-codigo">
-                <input
-                    type="text"
-                    id="codigo"
-                    maxlength="8"
-                    placeholder="Ex: A7B92C10"
-                >
-
-                <button id="entrarSala" class="botao botao-dourado">
-                    Entrar
+                <button id="procurarSalas" class="botao botao-dourado">
+                    <span>⌕</span>
+                    Procurar partida
                 </button>
             </div>
         </section>
+
+        <!-- TELA DE PROCURA -->
+        <section id="painelBusca" class="painel-busca" hidden>
+
+            <div class="cabecalho-busca">
+                <div>
+                    <h2>Procurar partidas</h2>
+                    <p>Escolha uma sala disponível para jogar.</p>
+                </div>
+
+                <button id="voltarMenu" class="botao botao-voltar">
+                    Voltar
+                </button>
+            </div>
+
+            <div class="conteudo-busca">
+
+                <!-- LISTA DE PARTIDAS -->
+                <section class="painel-salas">
+                    <div class="cabecalho-salas">
+                        <h3>Partidas disponíveis</h3>
+
+                        <button id="atualizarSalas" class="botao botao-atualizar">
+                            Atualizar
+                        </button>
+                    </div>
+
+                    <div id="listaSalas">
+                        <p class="mensagem-vazia">
+                            Carregando partidas...
+                        </p>
+                    </div>
+                </section>
+
+                <!-- ENTRAR POR CÓDIGO -->
+                <aside class="painel-codigo">
+                    <h3>Entrar por código</h3>
+
+                    <p>
+                        Já possui o código de uma partida?
+                        Digite-o abaixo para entrar.
+                    </p>
+
+                    <label for="codigo">Código da partida</label>
+
+                    <input
+                        type="text"
+                        id="codigo"
+                        maxlength="8"
+                        placeholder="Ex: A7B92C10"
+                        autocomplete="off"
+                    >
+
+                    <button id="entrarSala" class="botao botao-dourado">
+                        Entrar na partida
+                    </button>
+                </aside>
+
+            </div>
+
+            <p id="mensagem" class="mensagem"></p>
+        </section>
+
     </main>
 
     <footer>
         <p>21 Diferente · Escolha sua estratégia.</p>
     </footer>
 
-    <script type="module" src="/js/menu.js"></script>
+    <script src="/js/menu.js"></script>
 </body>
 </html>

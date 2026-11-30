@@ -1,40 +1,85 @@
 
 const elemento = (id) => document.getElementById(id);
 
+let usuarioLogado = false;
+
 async function lerResposta(resposta) {
     const resultado = await resposta.json().catch(() => ({}));
 
     if (!resposta.ok) {
         throw new Error(
-            resultado.mensagem || "Não foi possível realizar a operação."
+            resultado.mensagem ||
+            resultado.detail ||
+            "Não foi possível realizar a operação."
         );
     }
 
     return resultado;
 }
 
+// Verifica a sessão sem expulsar visitantes do menu.
 async function verificarSessao() {
     try {
         const resposta = await fetch("/api/contas/sessao");
 
         if (!resposta.ok) {
-            window.location.replace("/login.html");
+            usuarioLogado = false;
+            atualizarBotoesConta();
             return false;
         }
 
         const conta = await resposta.json();
 
-        elemento("usuarioLogado").textContent = conta.nickname;
+        usuarioLogado = true;
+        atualizarBotoesConta();
 
         return true;
 
     } catch (erro) {
-        window.location.replace("/login.html");
+        usuarioLogado = false;
+        atualizarBotoesConta();
         return false;
     }
 }
 
+function atualizarBotoesConta() {
+    elemento("botaoLogin").hidden = usuarioLogado;
+    elemento("botaoCadastro").hidden = usuarioLogado;
+    elemento("logout").hidden = !usuarioLogado;
+}
+
+function mostrarMenuInicial() {
+    elemento("menuInicial").hidden = false;
+    elemento("painelBusca").hidden = true;
+    elemento("mensagem").textContent = "";
+}
+
+async function mostrarPainelBusca() {
+    elemento("menuInicial").hidden = true;
+    elemento("painelBusca").hidden = false;
+
+    elemento("mensagem").textContent = "";
+
+    await procurarSalas();
+}
+
+// Exige login antes de realizar ações de partida.
+async function exigirLogin() {
+    const autenticado = await verificarSessao();
+
+    if (!autenticado) {
+        window.location.href = "/login.html";
+        return false;
+    }
+
+    return true;
+}
+
 async function criarSala() {
+    if (!await exigirLogin()) {
+        return;
+    }
+
     const botao = elemento("criarSala");
 
     try {
@@ -51,8 +96,7 @@ async function criarSala() {
 
         const resultado = await lerResposta(resposta);
 
-        window.location.href =
-            `/partida.html?codigo=${encodeURIComponent(resultado.codigo)}`;
+        window.location.href =`/lobby.html?codigo=${encodeURIComponent(resultado.codigo)}`;
 
     } catch (erro) {
         elemento("mensagem").textContent = erro.message;
@@ -62,11 +106,17 @@ async function criarSala() {
 
 async function procurarSalas() {
     const container = elemento("listaSalas");
-    const botao = elemento("procurarSalas");
+    const botao = elemento("atualizarSalas");
 
     try {
         botao.disabled = true;
-        elemento("mensagem").textContent = "Procurando partidas...";
+
+        container.replaceChildren();
+
+        const carregando = document.createElement("p");
+        carregando.className = "mensagem-vazia";
+        carregando.textContent = "Procurando partidas...";
+        container.appendChild(carregando);
 
         const resposta = await fetch("/api/partidas/disponiveis");
         const salas = await lerResposta(resposta);
@@ -74,9 +124,12 @@ async function procurarSalas() {
         container.replaceChildren();
 
         if (salas.length === 0) {
-            container.textContent =
+            const vazio = document.createElement("p");
+            vazio.className = "mensagem-vazia";
+            vazio.textContent =
                 "Nenhuma partida disponível no momento.";
 
+            container.appendChild(vazio);
             elemento("mensagem").textContent = "";
             return;
         }
@@ -118,6 +171,10 @@ async function procurarSalas() {
 }
 
 async function entrarNaSala(codigo, botao) {
+    if (!await exigirLogin()) {
+        return;
+    }
+
     try {
         botao.disabled = true;
         elemento("mensagem").textContent = "Entrando na partida...";
@@ -135,9 +192,7 @@ async function entrarNaSala(codigo, botao) {
 
         await lerResposta(resposta);
 
-        window.location.href =
-            `/partida.html?codigo=${encodeURIComponent(codigo)}`;
-
+        window.location.href =`/lobby.html?codigo=${encodeURIComponent(codigo)}`;
     } catch (erro) {
         elemento("mensagem").textContent = erro.message;
         botao.disabled = false;
@@ -170,27 +225,50 @@ async function fazerLogout() {
             throw new Error("Não foi possível encerrar a sessão.");
         }
 
-        window.location.replace("/login.html");
+        usuarioLogado = false;
+        atualizarBotoesConta();
+        mostrarMenuInicial();
 
     } catch (erro) {
         elemento("mensagem").textContent = erro.message;
     }
 }
 
-async function iniciarMenu() {
-    const sessaoValida = await verificarSessao();
-
-    if (!sessaoValida) {
-        return;
-    }
-
+function iniciarMenu() {
     elemento("criarSala").addEventListener("click", criarSala);
-    elemento("procurarSalas").addEventListener("click", procurarSalas);
-    elemento("atualizarSalas").addEventListener("click", procurarSalas);
-    elemento("entrarSala").addEventListener("click", entrarPorCodigo);
-    elemento("logout").addEventListener("click", fazerLogout);
 
-    await procurarSalas();
+    elemento("procurarSalas").addEventListener(
+        "click",
+        mostrarPainelBusca
+    );
+
+    elemento("atualizarSalas").addEventListener(
+        "click",
+        procurarSalas
+    );
+
+    elemento("voltarMenu").addEventListener(
+        "click",
+        mostrarMenuInicial
+    );
+
+    elemento("entrarSala").addEventListener(
+        "click",
+        entrarPorCodigo
+    );
+
+    elemento("logout").addEventListener(
+        "click",
+        fazerLogout
+    );
+
+    elemento("codigo").addEventListener("keydown", (evento) => {
+        if (evento.key === "Enter") {
+            entrarPorCodigo();
+        }
+    });
+
+    verificarSessao();
 }
 
 iniciarMenu();
